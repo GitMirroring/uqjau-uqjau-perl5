@@ -1,0 +1,14 @@
+This package is a special case w/in uqjau.  It is for perl style library,
+for perl modules only.
+
+For now, thinking this for modules generally useful across many hosts
+  (for a small must have toolbox), for both Unix and Windows, and at least one of:
+
+  - manually installed, no compile required, but non core cpan modules
+  - modules written by Tom Rodman
+
+Also has the value that as 'non root' modules can be installed here.
+Notice that man and bin dirs are included, hence the 'host' string in
+'perlhost_qmp5'.  "qmp5" is arbitrary, to prevent name collisions.
+
+PERL5LIB should be set to include absolute path to ./lib/perl5.

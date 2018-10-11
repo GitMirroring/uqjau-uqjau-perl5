@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+
+# -------------------------------------------------------------------- 
+# Synopsis: Adds a single 'perl5' symbolic link to $_29lib to ./lib/perl5/
+# -------------------------------------------------------------------- 
+
+# --------------------------------------------------------------------
+# $Source: /usr/local/7Rq/package/cur/main-2010.11.26/bin2/RCS/pk-install1._m4,v $
+# $Date: 2012/01/22 00:14:01 $ GMT    $Revision: 1.35 $
+# --------------------------------------------------------------------
+
+# ====================================================================
+# Copyright (c) 2013 Tom Rodman <Rodman.T.S@gmail.com>
+# --------------------------------------------------------------------
+
+# == Software License ==
+# This file is part of uqjau.
+#
+# uqjau is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# uqjau is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with uqjau.  If not, see <http://www.gnu.org/licenses/>.
+# ---
+
+set -eu
+#ourname=${0##*/}
+#ourdir=$(cd ${0%/$ourname}; pwd -P)
+
+# We are invoked such that CWD contains $pkg_name_long
+pkg_name_long=${PWD##*/}
+
+pkg_name_short=${pkg_name_long%-*}
+
+_rev=$(cd ..;echo ${PWD##*/})
+  # typical value "cur"
+
+_29lib=$( set -e;cd ../../../lib/$_rev; pwd -P)
+
+(
+cd ..
+ln -sf $pkg_name_long $pkg_name_short
+
+cd $_29lib
+rm -f perl5
+ln -s ../../package/cur/perl5/lib/perl5 perl5
+)
+
